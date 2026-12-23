@@ -82,7 +82,7 @@ footer{margin-top:48px;padding-top:17px;border-top:1px solid var(--line);color:#
  .section-head{align-items:start;flex-direction:column}
  .hero:after{opacity:.3}
 }
-</style>
+[hidden]{display:none !important}\n</style>
 </head>
 <body>
 <div class="layout">
@@ -241,28 +241,44 @@ function App() {
 <script>
 const sidebar = document.getElementById("sidebar");
 const toggle = document.getElementById("menuToggle");
+const links = document.querySelectorAll(".nav a");
+const sections = document.querySelectorAll("main section[id]");
+const crumb = document.querySelector(".crumb");
+
+function showPage(pageId) {
+  // Display only the section selected in the sidebar.
+  sections.forEach(section => {
+    section.hidden = section.id !== pageId;
+  });
+
+  links.forEach(link => {
+    const selected = link.getAttribute("href") === "#" + pageId;
+    link.classList.toggle("active", selected);
+    if (selected) crumb.textContent = "STUDENT PORTFOLIO / " + link.textContent.trim().toUpperCase();
+  });
+
+  // Keep the page at the top whenever a new section is selected.
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  sidebar.classList.remove("open");
+}
+
 toggle.addEventListener("click", () => sidebar.classList.toggle("open"));
 
-const links = document.querySelectorAll(".nav a");
 links.forEach(link => {
-  link.addEventListener("click", () => {
-    links.forEach(item => item.classList.remove("active"));
-    link.classList.add("active");
-    sidebar.classList.remove("open");
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    const pageId = link.getAttribute("href").slice(1);
+    showPage(pageId);
+    history.replaceState(null, "", "#" + pageId);
   });
 });
 
-const sections = document.querySelectorAll("main section[id]");
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      links.forEach(link => {
-        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-      });
-    }
-  });
-}, { rootMargin: "-25% 0px -65% 0px" });
-sections.forEach(section => observer.observe(section));
+// Support direct links such as index.html#evaluation1.
+const initialPage = window.location.hash
+  ? window.location.hash.slice(1)
+  : "overview";
+showPage([...sections].some(section => section.id === initialPage) ? initialPage : "overview");
 </script>
 </body>
 </html>
+
