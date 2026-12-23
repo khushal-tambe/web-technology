@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Khushal Tambe's Web Technology learning portfolio">
+<title>Khushal Tambe | Web Technology Portfolio</title>
+<style>
+:root{
+  --page:#0b1120;--panel:#111c30;--panel2:#17243b;--line:#263650;
+  --ink:#edf4ff;--muted:#9aabc4;--blue:#60a5fa;--cyan:#4dd6c8;
+  --white:#fff;--shadow:0 18px 45px rgba(0,0,0,.22)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+.layout{min-height:100vh}
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:250px;padding:28px 18px;
+ background:#0e192b;border-right:1px solid var(--line);z-index:5;
+ display:flex;flex-direction:column
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071323;font-weight:900;font-size:18px}
+.brand strong{display:block;font-size:15px;letter-spacing:.3px}
+.brand small{color:var(--muted);font-size:11px}
+.nav-label{padding:12px 12px 7px;color:#7185a2;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:800}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:3px 0;border-radius:10px;color:#aebdd2;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:#1b2c47;color:var(--white)}
+.nav a.active{box-shadow:inset 3px 0 var(--cyan)}
+.nav .ico{width:20px;text-align:center;color:var(--cyan)}
+.side-note{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:11px}
+.side-note strong{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}
+main{margin-left:250px;max-width:1250px;padding:34px clamp(20px,5vw,70px) 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.crumb{color:var(--muted);font-size:12px}
+.status{border:1px solid #285b5b;background:#102c31;color:#8de6d9;border-radius:30px;padding:6px 12px;font-size:11px}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,55px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#152945,#102034 65%,#12343d);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #3c7890;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 35px rgba(77,214,200,.035),0 0 0 75px rgba(77,214,200,.025)}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:12px 0}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:650px;color:#bdcbe0;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;background:var(--cyan);color:#09202a;font-weight:800;font-size:12px}
+.btn.secondary{background:transparent;border:1px solid #49627f;color:var(--ink)}
+.section{margin-top:48px;scroll-margin-top:24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.kicker{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h2{font-size:25px;line-height:1.25;margin:5px 0 0}
+.section-head p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#47718d}
+.card-icon{width:38px;height:38px;border-radius:11px;background:#1c3550;color:var(--cyan);display:grid;place-items:center;font-size:17px;margin-bottom:13px}
+.card h3{font-size:15px;margin:0 0 7px}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.profile-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.info-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.info{padding:11px 12px;background:var(--panel2);border-radius:10px}
+.info small{display:block;color:var(--muted);font-size:10px}
+.info strong{font-size:12px;overflow-wrap:anywhere}
+.tag{display:inline-block;margin:5px 5px 0 0;padding:5px 9px;border-radius:20px;background:#1a3049;color:#b9d5f2;font-size:10px}
+.lesson{display:grid;grid-template-columns:65px 1fr;gap:15px;align-items:start}
+.lesson-number{font-size:25px;color:var(--cyan);font-weight:800}
+.lesson h3{margin:0 0 5px;font-size:15px}
+.lesson p{margin:0;color:var(--muted);font-size:12px}
+.code{margin-top:12px;background:#08101d;border:1px solid #26364e;border-radius:10px;padding:14px;overflow:auto;color:#b9e7df;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.outcome{border-left:3px solid var(--cyan);padding:10px 14px;background:#102630;border-radius:0 9px 9px 0;color:#c3d9e4;font-size:12px;margin-top:14px}
+.project-banner{background:linear-gradient(110deg,#142b40,#142c34);border:1px solid #2c5261;border-radius:17px;padding:24px}
+.project-banner h3{margin:0 0 7px;font-size:19px}
+.project-banner p{color:var(--muted);font-size:13px;margin:0}
+footer{margin-top:55px;padding-top:18px;border-top:1px solid var(--line);color:#7185a2;font-size:11px;text-align:center}
+.menu-toggle{display:none;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:transform .25s;width:260px}
+ .sidebar.open{transform:translateX(0)}
+ main{margin-left:0;padding:20px 16px 50px}
+ .menu-toggle{display:block}
+ .topbar{margin-bottom:20px}
+ .profile-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .section-head{align-items:start;flex-direction:column}
+ .hero:after{opacity:.35}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">KT</div><div><strong>KHUSHAL TAMBE</strong><small>WEB TECHNOLOGY</small></div></div>
+  <nav class="nav" aria-label="Portfolio navigation">
+    <div class="nav-label">Portfolio</div>
+    <a class="active" href="#overview"><span class="ico">⌂</span>Overview</a>
+    <a href="#profile"><span class="ico">◎</span>Profile</a>
+    <div class="nav-label">Coursework</div>
+    <a href="#foundations"><span class="ico">⌘</span>Web foundations</a>
+    <a href="#javascript"><span class="ico">⚡</span>JavaScript &amp; DOM</a>
+    <a href="#backend"><span class="ico">▣</span>Node.js</a>
+    <a href="#react"><span class="ico">◈</span>React</a>
+    <div class="nav-label">My work</div>
+    <a href="#evaluations"><span class="ico">✓</span>Evaluations</a>
+    <a href="#project"><span class="ico">◇</span>Course project</a>
+  </nav>
+  <div class="side-note"><strong>Learning by building</strong>Course portfolio · 3rd Semester<br>KLE Technological University</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰ Menu</button>
+    <div class="crumb">STUDENT PORTFOLIO / WEB TECHNOLOGY</div>
+    <div class="status">● Academic portfolio</div>
+  </div>
+
+  <section class="hero" id="overview">
+    <div class="eyebrow">KLE Technological University · Hubballi</div>
+    <h1>Building for the <span>web.</span><br>Learning by doing.</h1>
+    <p>I'm Khushal Tambe, a Computer Science and Engineering student exploring how websites are structured, styled and brought to life through programming.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#foundations">Explore coursework ↘</a>
+      <a class="btn secondary" href="#profile">Student details</a>
+    </div>
+  </section>
+
+  <section class="section" id="profile">
+    <div class="section-head"><div><div class="kicker">01 / Student profile</div><h2>About me</h2></div><p>Academic information</p></div>
+    <div class="profile-grid">
+      <div class="card">
+        <h3>A little introduction</h3>
+        <p>Web technology brings together design, programming and problem-solving. Through this course, I have been learning to create structured web pages, make interfaces interactive and understand how frontend applications communicate with backend services.</p>
+        <div style="margin-top:15px"><span class="tag">Computer Science</span><span class="tag">Web Development</span><span class="tag">Problem Solving</span></div>
+      </div>
+      <div class="card">
+        <h3>Student information</h3>
+        <div class="info-list">
+          <div class="info"><small>NAME</small><strong>Khushal Tambe</strong></div>
+          <div class="info"><small>ROLL NUMBER</small><strong>222</strong></div>
+          <div class="info"><small>USN</small><strong>01FE25BCS131</strong></div>
+          <div class="info"><small>DIVISION</small><strong>B</strong></div>
+          <div class="info"><small>SEMESTER</small><strong>3rd Semester</strong></div>
+          <div class="info"><small>COURSE</small><strong>Web Technology</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="foundations">
+    <div class="section-head"><div><div class="kicker">02 / Core concepts</div><h2>Web foundations</h2></div><p>The building blocks of a website</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-icon">〈/〉</div><h3>HTML5</h3><p>HTML gives a page its structure. Elements such as headings, paragraphs, lists, links and forms describe the content that a browser displays. Semantic tags make documents easier to understand and navigate.</p></article>
+      <article class="card"><div class="card-icon">✳</div><h3>CSS3</h3><p>CSS controls presentation: typography, spacing, colors and layout. Flexbox, Grid and media queries help create interfaces that adapt to different screen sizes.</p></article>
+      <article class="card"><div class="card-icon">▤</div><h3>HTML Forms</h3><p>Forms collect information through controls such as text fields, email inputs, radio buttons and submit buttons. Labels and validation make forms clearer and more reliable.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="javascript">
+    <div class="section-head"><div><div class="kicker">03 / Browser programming</div><h2>JavaScript &amp; the DOM</h2></div><p>Adding behaviour to pages</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-icon">JS</div><h3>JavaScript</h3><p>JavaScript introduces logic and interaction. Variables, functions, conditions and event listeners allow a page to respond to user actions instead of remaining static.</p></article>
+      <article class="card"><div class="card-icon">⌘</div><h3>Document Object Model</h3><p>The DOM represents an HTML document as a tree of objects. JavaScript can select elements, update content, change classes and respond to events.</p></article>
+      <article class="card"><div class="card-icon">▧</div><h3>Responsive design</h3><p>A responsive interface adjusts to the available screen. Flexible containers, relative sizing and breakpoints help keep content usable on phones, tablets and desktops.</p></article>
+    </div>
+    <div class="code">const message = document.querySelector("#message");
+const button = document.querySelector("#showMessage");
+
+button.addEventListener("click", () => {
+  message.textContent = "The button was clicked!";
+});</div>
+  </section>
+
+  <section class="section" id="backend">
+    <div class="section-head"><div><div class="kicker">04 / Server-side development</div><h2>Node.js &amp; Express</h2></div><p>JavaScript beyond the browser</p></div>
+    <div class="card">
+      <div class="lesson"><div class="lesson-number">01</div><div><h3>Node.js runtime</h3><p>Node.js allows JavaScript to run outside the browser. It is commonly used to build server applications and APIs.</p></div></div>
+      <div class="lesson" style="margin-top:18px"><div class="lesson-number">02</div><div><h3>Express framework</h3><p>Express provides routing and middleware tools that simplify handling HTTP requests and sending responses.</p></div></div>
+      <div class="lesson" style="margin-top:18px"><div class="lesson-number">03</div><div><h3>Asynchronous operations</h3><p>Non-blocking I/O helps a Node.js application handle operations such as file access and database requests without waiting synchronously for each task to finish.</p></div></div>
+      <div class="code">const express = require("express");
+const app = express();
+
+app.get("/api/status", (req, res) => {
+  res.json({ status: "Server is running" });
+});
+
+app.listen(3000);</div>
+    </div>
+  </section>
+
+  <section class="section" id="react">
+    <div class="section-head"><div><div class="kicker">05 / Frontend framework</div><h2>React JS</h2></div><p>Reusable interface components</p></div>
+    <div class="card">
+      <p>React is a JavaScript library for building user interfaces. It encourages developers to split a page into smaller components that can be reused. Props pass information between components, while state stores information that can change as a user interacts with the application.</p>
+      <div class="code">function WelcomeCard({ student }) {
+  return &lt;h2&gt;Welcome, {student}!&lt;/h2&gt;;
+}
+
+function App() {
+  return &lt;WelcomeCard student="Khushal" /&gt;;
+}</div>
+      <div class="outcome">Key takeaway: component-based development makes interfaces easier to maintain and extend.</div>
+    </div>
+  </section>
+
+  <section class="section" id="evaluations">
+    <div class="section-head"><div><div class="kicker">06 / Practical work</div><h2>Course evaluations</h2></div><p>Concepts applied through practice</p></div>
+    <div class="grid">
+      <article class="card"><div class="kicker">Evaluation 01</div><h3>Frontend fundamentals</h3><p>Practised HTML page structure, CSS styling and JavaScript interaction. The work connected page elements with event-driven behaviour through DOM methods.</p><div class="outcome">Learning outcome: create and style a web page, then add a simple interactive feature.</div></article>
+      <article class="card"><div class="kicker">Evaluation 02</div><h3>Server-side programming</h3><p>Explored Node.js, npm and Express routing. Learned how a server receives a request, processes it and returns a response, often in JSON format.</p><div class="outcome">Learning outcome: understand the basic structure of a backend API.</div></article>
+      <article class="card"><div class="kicker">Evaluation 03</div><h3>React development</h3><p>Studied component-based UI development, JSX, props and state. React helps organize an interface into reusable pieces.</p><div class="outcome">Learning outcome: understand how components display data and respond to state changes.</div></article>
+    </div>
+  </section>
+
+  <section class="section" id="project">
+    <div class="section-head"><div><div class="kicker">07 / Applied learning</div><h2>Course project</h2></div><p>Project showcase</p></div>
+    <div class="project-banner">
+      <div class="kicker">Project details to be completed</div>
+      <h3>Add your actual Web Technology project here</h3>
+      <p>Describe the problem your project addresses, the users it supports, its main features and the technologies you personally used. Include screenshots or a live demo link if your instructor permits.</p>
+      <div class="outcome">Before submission, replace this placeholder with your own project title, problem statement, feature list, technology stack and individual contribution.</div>
+    </div>
+  </section>
+
+  <footer>KHUSHAL TAMBE · 01FE25BCS131 · WEB TECHNOLOGY PORTFOLIO</footer>
+</main>
+</div>
+<script>
+const sidebar = document.getElementById("sidebar");
+const toggle = document.getElementById("menuToggle");
+toggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+
+const links = document.querySelectorAll(".nav a");
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    links.forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+    sidebar.classList.remove("open");
+  });
+});
+
+const sections = document.querySelectorAll("main section[id]");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: "-25% 0px -65% 0px" });
+sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
